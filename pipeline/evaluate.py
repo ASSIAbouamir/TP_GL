@@ -31,7 +31,7 @@ def main(model_path='models/model.pkl'):
     # Exemple
     patient_example = np.array([[45, 38.5, 7, 1]])
     result = predictor.diagnose(patient_example)
-    proba = model_obj.predict_proba(patient_example)[0][1]
+    proba = model_obj.predict_proba(predictor.preprocess(patient_example))[0][1]
     print(f"Exemple : {result} (proba: {proba:.2f})")
 
 if __name__ == "__main__":

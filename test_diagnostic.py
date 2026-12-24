@@ -37,7 +37,7 @@ while True:
         # Prédiction
         patient_data = np.array([[age, temperature, symptoms, fatigue]])
         result = predictor.diagnose(patient_data)
-        proba = model.predict_proba(patient_data)[0][1]
+        proba = model.predict_proba(predictor.preprocess(patient_data))[0][1]
 
         # Résultat
         print("\n" + "=" * 50)
