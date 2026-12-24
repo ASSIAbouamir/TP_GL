@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
-from sklearn.preprocessing import StandardScaler
-from sklearn.ensemble import RandomForestClassifier
+
+FEATURES = ['age', 'temperature', 'symptoms', 'fatigue']
 
 class ClinicalPrediction:
     def __init__(self, model):
@@ -11,20 +11,21 @@ class ClinicalPrediction:
         :param model: Modèle entraîné (par exemple, de scikit-learn) pour la prédiction binaire.
         """
         self.model = model
-        self.scaler = StandardScaler()  # Pour scaler les données si besoin
     
     def preprocess(self, data):
         """
-        Préprocessing simple : scale les features numériques.
-        
-        :param data: DataFrame ou array-like.
-        :return: Données scalées.
+        Retourne les variables dans l'ordre et l'échelle vus à l'entraînement.
+
+        Le modèle est entraîné sur les données brutes : il ne faut donc pas les
+        normaliser ici. Un scaler ajusté sur un seul patient mettait toutes ses
+        valeurs à zéro, et le diagnostic était toujours le même.
+
+        :param data: DataFrame ou array-like (n_patients, n_features).
+        :return: DataFrame avec les colonnes FEATURES.
         """
         if isinstance(data, pd.DataFrame):
-            X = data.drop('target', axis=1, errors='ignore').values
-        else:
-            X = data
-        return self.scaler.fit_transform(X) if not hasattr(self.scaler, 'scale_') else self.scaler.transform(X)
+            return data[FEATURES]
+        return pd.DataFrame(np.atleast_2d(data), columns=FEATURES)
     
     def diagnose(self, patient_data):
         """
@@ -33,7 +34,7 @@ class ClinicalPrediction:
         :param patient_data: Données du patient (array-like de shape (1, n_features)).
         :return: 'infecté' si la probabilité > 0.5, sinon 'sain'.
         """
-        patient_data = self.preprocess(patient_data.reshape(1, -1))
+        patient_data = self.preprocess(patient_data)
         proba = self.model.predict_proba(patient_data)[0][1]
         
         if proba > 0.5:

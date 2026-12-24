@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# test_diagnostic.py, à la racine, est un script interactif et non un test.
+testpaths = ["tests"]
+pythonpath = ["."]

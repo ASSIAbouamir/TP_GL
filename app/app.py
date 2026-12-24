@@ -9,10 +9,11 @@ from utils.processing import ClinicalPrediction
 
 # Config
 st.set_page_config(page_title="Diagnostic Clinique IA", layout="wide")
-MODEL_PATH = '../models/model.pkl'  # Relatif depuis app/
+MODEL_PATH = os.path.join(os.path.dirname(__file__), '..', 'models', 'model.pkl')
 
 # Titre
 st.title("🩺 Diagnostic d'Infection - Interface Clinique")
+st.warning("Démonstration sur données synthétiques : ce n'est pas un outil médical.")
 st.write("Saisissez les données du patient pour un diagnostic instantané.")
 
 # Charger modèle
@@ -38,7 +39,7 @@ fatigue = st.sidebar.selectbox("Fatigue (0: Non, 1: Oui)", [0, 1])
 if st.sidebar.button("Diagnostiquer"):
     patient_data = np.array([[age, temperature, symptoms, fatigue]])
     result = predictor.diagnose(patient_data)
-    proba = predictor.model.predict_proba(patient_data)[0][1]
+    proba = predictor.model.predict_proba(predictor.preprocess(patient_data))[0][1]
     
     # Affichage principal
     col1, col2 = st.columns(2)
