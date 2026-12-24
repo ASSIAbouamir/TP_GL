@@ -53,3 +53,7 @@ utils/       metrics, preprocessing, data generation
 tests/       automated tests
 unrelated/   files from other coursework, kept but not used here
 ```
+
+## License
+
+[MIT](LICENSE)
